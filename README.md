@@ -1,6 +1,6 @@
 # sprintloop
 
-**A sprint order for coding agents, pointed at my repos.** Eight commands that run in sequence: pressure-test an idea, plan it with its test plan, build it, review it for provable bugs, run the app and look at it, check what it exposes, check what it claims, then open a pull request that says what was checked and how to undo it.
+**A sprint order for coding agents, pointed at my repos.** Nine commands. One of them, `find`, takes a repo and produces a verified finding: a defect with a line, a reproduction, and a test that fails before the fix. The other eight run in sequence: pressure-test an idea, plan it with its test plan, build it, review it for provable bugs, run the app and look at it, check what it exposes, check what it claims, then open a pull request that says what was checked and how to undo it.
 
 Markdown skills plus one small Python helper. No paid keys, no network calls except the ones a command names, nothing that merges or deploys on its own.
 
@@ -16,6 +16,7 @@ What is mine: `claims` (a gate that re-reads every number in a README from the r
 
 | Command | When | What it produces | What it may not do |
 |---|---|---|---|
+| `/find` | on any repo, before anything else | a finding record: commit, file:line, the failing test and its output, the smallest fix, the nearest tests re-run, and what was not run | report a finding it has not reproduced |
 | `/scope` | before building | `docs/scope-<slug>.md`: the problem, what already exists in my repos, two or three ways to do it, what would prove it works | write code |
 | `/plan` | once the shape is agreed | `docs/plan-<slug>.md`: steps, files, the test plan, and what would make each test pass while broken | touch code |
 | `/build` | to implement | the change, with a test that fails first when the change is a fix | merge, push, deploy |
@@ -30,7 +31,7 @@ What is mine: `claims` (a gate that re-reads every number in a README from the r
 Skills are directories with a `SKILL.md`. Copy or symlink the ones you want into your agent's skills folder:
 
 ```bash
-for s in scope plan build review qa security claims ship; do
+for s in find scope plan build review qa security claims ship; do
   ln -s "$PWD/$s" ~/.claude/skills/sprintloop-$s
 done
 ```
