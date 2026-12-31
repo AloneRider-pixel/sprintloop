@@ -55,6 +55,22 @@ like a product bug that made the model look worse than it was. Then the call sit
 fallback prefers the stored flag, and every evaluated row already used the canonical rule. The
 defect was real and small; the consequence was invented.
 
+## Two more that cost a merge
+
+**"The nearest tests pass" is a statement about the suite, not about the change.** The failure
+mode is not laziness, it is that the work was done and the evidence was real and it was evidence
+about a different artefact than the one being shipped: "I ran it locally, saw it pass, and
+reported the change as tested without checking that the test was in the branch." The only proof a
+test is in the branch is the file list on the pull request: two files, one of them under `tests/`.
+Check the file list, not your memory of running it locally. The same rule holds wherever a build
+and a shipment are separate artefacts: the manifest sha for a lane's config, the file list for a
+publish. What you built and what you shipped are two things, and the pointer between them is what
+gets skipped.
+
+**A one-direction title hides a two-direction diff.** Write the blast radius as a table of the
+inputs, mark every cell that moves, and say which way each one moves. A change that is right can
+still move a number down, and the reader needs to know that before they merge, not after.
+
 ## Output
 
 One finding record, in this shape:
