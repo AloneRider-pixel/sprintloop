@@ -41,6 +41,20 @@ Do not use it to collect a list of nits. One finding that is proved beats ten th
 7. **Write the finding**: commit, file:line, what the code does, what it should do, the failing
    output, the patch, the passing output, the tests you ran, and what you did not run.
 
+## The rule that catches the most
+
+**When a value exists in two places, find out which one runs before you claim a consequence.**
+A fallback that disagrees with the thing it falls back from is a consistency defect. A live path
+that disagrees with a dead one is a product defect. The same diff is either trivial or serious
+depending on which, and you cannot tell from the function you are reading: you have to read the
+call site, and every other place the value is computed.
+
+Learned the hard way: a fallback in one module used a strict comparison where the canonical
+computation stored the same flag with a tie-as-up rule. The fallback lost every tie, which read
+like a product bug that made the model look worse than it was. Then the call site showed the
+fallback prefers the stored flag, and every evaluated row already used the canonical rule. The
+defect was real and small; the consequence was invented.
+
 ## Output
 
 One finding record, in this shape:
